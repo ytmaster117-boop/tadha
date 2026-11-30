@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tadka Junction</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F4;--card:#fff;--ink:#14262B;--mut:#5B6B70;--line:#E1E6E3;--brand:#0F4C5C;--gold:#F4B223;--veg:#2E7D32;--nv:#C62828;--tile:#FFF1D0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A1D;--card:#16262A;--ink:#EAF1F0;--mut:#9DB0B3;--line:#243539;--tile:#3A3220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A1D;--card:#16262A;--ink:#EAF1F0;--mut:#9DB0B3;--line:#243539;--tile:#3A3220;color-scheme:dark}
+html{background:var(--brand);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.45 Hind,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:10}
+body.isMenu::before{background:var(--bg)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,.display{font-family:"Baloo 2",system-ui,sans-serif}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.5);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;padding:4px 14px;color:#fff;font-weight:600}
+.lang button[aria-pressed=true]{background:#fff;color:var(--brand)}
+.menubar .lang{border-color:var(--line)}
+.menubar .lang button{color:var(--mut)}
+.menubar .lang button[aria-pressed=true]{background:var(--brand);color:#fff}
+.hero{background:var(--brand);color:#fff;text-align:center;padding:20px 20px 64px;border-radius:0 0 36px 36px}
+.hero .lang{float:right}
+.logo{clear:both;width:84px;height:84px;margin:12px auto 8px;border-radius:50%;background:var(--gold);color:var(--brand);display:grid;place-items:center;font:800 32px "Baloo 2",sans-serif;box-shadow:0 0 0 6px rgba(244,178,35,.28)}
+.hero h1{margin:0;font-size:36px;line-height:1.1;font-weight:800}
+.hero p{margin:6px 0 0;opacity:.88}
+.links{display:grid;gap:12px;padding:0 16px 32px;margin:-36px auto 0;max-width:520px}
+.link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 6px 18px rgba(15,76,92,.10)}
+.link.main{background:var(--gold);border-color:var(--gold);color:#14262B}
+.ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--tile);display:grid;place-items:center;color:var(--brand)}
+.link.main .ico{background:#fff}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.link b{display:block;font:600 18px/1.2 "Baloo 2",sans-serif}
+.link span{display:block;font-size:14px;color:var(--mut)}
+.link.main span{color:#3b3a2c}
+.chev{margin-left:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;opacity:.5}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.menubar{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.back{background:none;border:0;color:var(--brand);font-weight:600;padding:4px 0}
+.menubar h2{margin:0;font-size:22px}
+input[type=search]{width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.list{max-width:560px;margin:0 auto;padding:4px 16px 40px}
+.list h3{margin:22px 0 6px;font-size:20px;color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .list h3{color:var(--gold)}}
+:root[data-theme="dark"] .list h3{color:var(--gold)}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.thumb{flex:none;width:76px;height:76px;border-radius:14px;border:1.5px dashed var(--mut);background:var(--card);color:var(--mut);display:grid;place-items:center;text-align:center;padding:6px;font-size:12px;line-height:1.2}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-weight:600}
+.nm span{font-size:14px;color:var(--mut)}
+.pr{font:600 17px "Baloo 2",sans-serif;white-space:nowrap}
+.dot{display:inline-block;width:14px;height:14px;border:1.5px solid;border-radius:3px;margin-right:6px;vertical-align:-1px;position:relative}
+.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.dot.veg{color:var(--veg)}.dot.nv{color:var(--nv)}
+.none{text-align:center;color:var(--mut);padding:40px 0}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <header class="hero">
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="hi">हिं</button></div>
+    <div class="logo" aria-hidden="true">TJ</div>
+    <h1>Tadka Junction</h1>
+    <p data-i="tag"></p>
+  </header>
+  <nav class="links">
+    <a class="link main" href="#menu">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div>
+      <div><b data-i="menu"></b><span data-i="menuS"></span></div>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="link" id="aRev" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></div>
+      <div><b data-i="rev"></b><span data-i="revS"></span></div>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="link" id="aWa" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8c-.9-.4-1.6-1.1-2-2l.8-.8-1-2z"/></svg></div>
+      <div><b data-i="wa"></b><span data-i="waS"></span></div>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+    <a class="link" id="aIg" target="_blank" rel="noopener">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></div>
+      <div><b data-i="ig"></b><span data-i="igS"></span></div>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </nav>
+</main>
+
+<section id="menu" hidden>
+  <div class="bar">
+    <div class="menubar">
+      <button class="back" id="back" data-i="back"></button>
+      <h2>Menu</h2>
+      <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="hi">हिं</button></div>
+    </div>
+    <input type="search" id="q" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<script>
+const CFG={
+  review:"https://maps.app.goo.gl/pr9wQF6LKJSBrLnX8",
+  whatsapp:"https://wa.me/919999999999?text=Hi%21",
+  instagram:"https://instagram.com/yourrestaurant"
+};
+const T={
+ en:{tag:"Authentic Punjabi food, made fresh daily",menu:"View menu",menuS:"Dishes, prices and photos",rev:"Leave a Google review",revS:"Tell us how we did",wa:"Chat on WhatsApp",waS:"Ask or place an order",ig:"Follow on Instagram",igS:"See our latest dishes",back:"‹ Back",search:"Search dishes",none:"No dishes found. Try another word.",all:"All"},
+ hi:{tag:"हर दिन ताज़ा बना असली पंजाबी खाना",menu:"मेन्यू देखें",menuS:"व्यंजन, दाम और फ़ोटो",rev:"Google पर रिव्यू दें",revS:"बताइए हमारा खाना कैसा लगा",wa:"WhatsApp पर बात करें",waS:"पूछें या ऑर्डर करें",ig:"Instagram पर फ़ॉलो करें",igS:"हमारे ताज़ा व्यंजन देखें",back:"‹ वापस",search:"व्यंजन खोजें",none:"कोई व्यंजन नहीं मिला। दूसरा शब्द आज़माएँ।",all:"सभी"}
+};
+const CATS=[["Punjabi specials","पंजाबी स्पेशल"],["Breads","रोटी और नान"],["Tea & coffee","चाय और कॉफ़ी"],["Cold drinks","ठंडे पेय"],["Desserts","मिठाई और आइसक्रीम"]];
+// [category index, English, Hindi, price, veg, emoji, plate colour]
+const M=[
+[0,"Paneer Butter Masala","पनीर बटर मसाला",259,1,"🧀","#E8772E"],[0,"Dal Makhani","दाल मखनी",229,1,"🍲","#7A3E22"],[0,"Chole Bhature","छोले भटूरे",189,1,"🫘","#B8691F"],[0,"Sarson da Saag & Makki Roti","सरसों दा साग और मक्की रोटी",249,1,"🌿","#5F7F2A"],[0,"Palak Paneer","पालक पनीर",249,1,"🥬","#3E7A3A"],[0,"Rajma Chawal","राजमा चावल",179,1,"🍚","#9C3B2A"],[0,"Aloo Paratha with Curd","आलू परांठा दही के साथ",129,1,"🥞","#D9A441"],
+[0,"Butter Chicken","बटर चिकन",329,0,"🍗","#D9552B"],[0,"Chicken Tikka","चिकन टिक्का",299,0,"🍢","#C8452A"],[0,"Mutton Rogan Josh","मटन रोगन जोश",399,0,"🍖","#8E2A1E"],
+[1,"Butter Naan","बटर नान",49,1,"🫓","#E9C98B"],[1,"Tandoori Roti","तंदूरी रोटी",25,1,"🫓","#D8B070"],[1,"Lachha Paratha","लच्छा परांठा",59,1,"🥞","#E2BB74"],
+[2,"Masala Chai","मसाला चाय",40,1,"☕","#B9824F"],[2,"Ginger Tea","अदरक वाली चाय",40,1,"🍵","#C9A064"],[2,"Hot Coffee","हॉट कॉफ़ी",70,1,"☕","#6B4A33"],[2,"Cappuccino","कैपुचीनो",120,1,"☕","#8A6648"],[2,"Cold Coffee","कोल्ड कॉफ़ी",130,1,"🧋","#A9825E"],
+[3,"Sweet Lassi","मीठी लस्सी",89,1,"🥛","#F1E4C8"],[3,"Masala Chaas","मसाला छाछ",59,1,"🥤","#D9E6B5"],[3,"Fresh Lime Soda","फ्रेश लाइम सोडा",79,1,"🍋","#EAF08A"],[3,"Soft Drink","सॉफ्ट ड्रिंक",50,1,"🥤","#C95A3A"],[3,"Mineral Water","मिनरल वॉटर",20,1,"💧","#BFE3F2"],
+[4,"Gulab Jamun (2 pcs)","गुलाब जामुन (2 पीस)",99,1,"🍡","#A8501F"],[4,"Kheer","खीर",109,1,"🍮","#F2E6C9"],[4,"Ice Cream","आइसक्रीम",89,1,"🍨","#F4D9E2"]
+];
+let lang="en",cat=-1;
+try{lang=localStorage.getItem("lang")||"en"}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+function chips(){
+  const t=T[lang];
+  $("#chips").innerHTML=[[-1,t.all]].concat(CATS.map((c,i)=>[i,c[lang==="hi"?1:0]]))
+    .map(([i,l])=>`<button class="chip" data-c="${i}" aria-pressed="${i===cat}">${l}</button>`).join("");
+}
+function list(){
+  const q=$("#q").value.trim().toLowerCase(),hi=lang==="hi";let out="";
+  CATS.forEach((c,ci)=>{
+    if(cat>=0&&cat!==ci)return;
+    const rows=M.filter(m=>m[0]===ci&&(!q||m[1].toLowerCase().includes(q)||m[2].includes(q)));
+    if(!rows.length)return;
+    out+=`<h3>${c[hi?1:0]}</h3>`+rows.map(m=>`<div class="item"><div class="thumb">Add image here</div><div class="nm"><b><i class="dot ${m[4]?"veg":"nv"}" role="img" aria-label="${m[4]?"Veg":"Non-veg"}"></i>${m[hi?2:1]}</b><span>${m[hi?1:2]}</span></div><div class="pr">₹${m[3]}</div></div>`).join("");
+  });
+  $("#list").innerHTML=out||`<p class="none">${T[lang].none}</p>`;
+}
+function apply(){
+  const t=T[lang];document.documentElement.lang=lang;
+  $$("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+  $("#q").placeholder=t.search;$("#q").setAttribute("aria-label",t.search);
+  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  $("#aRev").href=CFG.review;$("#aWa").href=CFG.whatsapp;$("#aIg").href=CFG.instagram;
+  chips();list();
+}
+function route(){
+  const m=location.hash==="#menu";
+  $("#home").hidden=m;$("#menu").hidden=!m;document.body.classList.toggle("isMenu",m);
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const l=e.target.closest("[data-l]"),c=e.target.closest("[data-c]");
+  if(l){lang=l.dataset.l;try{localStorage.setItem("lang",lang)}catch(x){}apply()}
+  if(c){cat=+c.dataset.c;chips();list()}
+});
+$("#back").onclick=()=>{location.hash=""};
+$("#q").addEventListener("input",list);
+window.addEventListener("hashchange",route);
+apply();route();
+</script>
+</body>
+</html>
